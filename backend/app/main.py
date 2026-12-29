@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app.services.analysis_service import AnalysisService
+from app.services.query_service import QueryService
 
 
 app = FastAPI(
@@ -13,11 +14,18 @@ app = FastAPI(
 
 
 analysis_service = AnalysisService()
+query_service = QueryService()
 
 
 class AnalysisRequest(BaseModel):
 
     repository_path: str = Field(min_length=1)
+
+
+class QueryRequest(BaseModel):
+
+    repository_path: str = Field(min_length=1)
+    question: str = Field(min_length=1, max_length=2000)
 
 
 @app.get("/")
@@ -46,6 +54,31 @@ def analyze_repository(request: AnalysisRequest):
 
         return analysis_service.analyze(
             request.repository_path
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    except Exception as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        )
+
+
+@app.post("/query")
+def query_repository(request: QueryRequest):
+
+    try:
+
+        return query_service.query(
+            request.repository_path,
+            request.question
         )
 
     except ValueError as error:
