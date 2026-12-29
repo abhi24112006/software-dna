@@ -1,8 +1,0 @@
-STYLE=MVC
-CONFIDENCE=0.85
-HEALTH=95.5
-DEPENDENCIES
-UserController --DEPENDS_ON--> UserService
-UserController --DEPENDS_ON--> UserView
-UserService --DEPENDS_ON--> UserRepository
-ANOMALIES

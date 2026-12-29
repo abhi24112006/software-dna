@@ -63,3 +63,21 @@ neo4j/logs/
 *.tmp
 *.bak
 cp.txt
+
+# ===========================
+# Software DNA Runtime Files
+# ===========================
+
+parser-java/output/
+parser-java/architecture-history.dat
+parser-java/architecture-snapshot.dat
+
+# Python virtual environments
+.venv/
+
+# Local environment configuration
+.env.*
+!.env.example
+
+# Frontend build cache
+.vite/
