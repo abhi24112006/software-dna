@@ -14,6 +14,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <exec.mainClass>com.softwaredna.application.SoftwareDNAApplication</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -57,7 +58,7 @@
             <version>3.5.0</version>
 
             <configuration>
-                <mainClass>com.softwaredna.parser.ParserApplication</mainClass>
+                <mainClass>${exec.mainClass}</mainClass>
             </configuration>
 
         </plugin>
